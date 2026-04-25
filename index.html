@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>L'Arrivée de Diane</title>
+    
+    <title>Un message mystérieux...</title>
+    <meta property="og:title" content="Une surprise t'attend...">
+    <meta property="og:description" content="Saura-tu déverrouiller le coffre-fort ?">
+    <meta property="og:type" content="website">
+
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fdf6f0; color: #4a4a4a; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; margin: 0; padding-top: 20px; }
         .container { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 85%; max-width: 450px; text-align: center; border: 1px solid #eee; padding-bottom: 30px;}
@@ -50,7 +55,7 @@
             <h1>L'Héritage</h1>
             <p>Additionnez les années de naissance de Henri et Mathilde.</p>
             <div class="quote">
-                "Pour ouvrir cette porte, tu devras fouiller dans leurs souvenirs... ou leur poser la question !"
+                "Pour ouvrir cette porte, tu devras fouiller dans leurs souvenirs..."
             </div>
             <input type="number" id="ans3" placeholder="Somme des deux années..." onkeypress="handleEnter(event, 3)">
             <button onclick="check(3, '3985')">Calculer</button>
@@ -75,8 +80,7 @@
         <div id="step6" class="step">
             <div class="progress">Énigme 6 / 7</div>
             <h1>Le Code</h1>
-            <p>Résous ce dernier calcul :<br><strong>(Jour terme × Mois terme × 5) - 4</strong></p>
-            <p style="font-size: 0.8em; color: #888;">Indice : Terme le 04/08</p>
+            <p>Résous ce calcul :<br><strong>(4 × 8 × 5) - 4</strong></p>
             <input type="number" id="ans6" placeholder="Code secret..." onkeypress="handleEnter(event, 6)">
             <button onclick="check(6, '156')">Vérifier</button>
         </div>
@@ -84,9 +88,9 @@
         <div id="step7" class="step">
             <div class="progress">Ultime Étape</div>
             <h1>La Déesse</h1>
-            <p>Qui est la déesse de la chasse, de la Lune et du monde sauvage ?</p>
+            <p>Qui est la déesse de la chasse et de la Lune ?</p>
             <input type="text" id="ans7" placeholder="Nom..." onkeypress="handleEnter(event, 7)">
-            <button onclick="check(7, 'diane')">OUVRIR LE COFFRE</button>
+            <button onclick="check(7, 'diane')">OUVRIR</button>
         </div>
 
         <div id="vault-room" class="step">
@@ -105,14 +109,13 @@
         if(input === correct1 || (correct2 && input === correct2)) {
             showStep(step + 1);
         } else {
-            alert("Ce n'est pas la bonne réponse... Réfléchis encore !");
+            alert("Ce n'est pas la bonne réponse...");
         }
     }
 
     function handleEnter(event, step) {
         if (event.key === "Enter") {
             event.preventDefault();
-            // Simule le clic sur le bouton correspondant
             if(step === 1) check(1, 'lion');
             if(step === 2) check(2, 'clisson');
             if(step === 3) check(3, '3985');
