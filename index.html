@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>L'Arrivée de Diane</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fdf6f0; color: #4a4a4a; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; margin: 0; padding-top: 20px; }
+        .container { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 85%; max-width: 450px; text-align: center; border: 1px solid #eee; padding-bottom: 30px;}
+        h1 { color: #d4a373; font-size: 1.5em; margin-bottom: 5px;}
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        input { padding: 15px; border: 2px solid #e9edc9; border-radius: 10px; width: 90%; margin: 15px 0; font-size: 18px; outline: none; }
+        button { background-color: #ccd5ae; color: #4a4a4a; border: none; padding: 16px 30px; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: bold; width: 100%; margin-top: 10px; touch-action: manipulation; }
+        .progress { font-size: 0.8em; color: #bc6c25; margin-bottom: 10px; font-weight: bold; }
+        .quote { font-style: italic; color: #666; margin: 20px 0; font-size: 0.95em; line-height: 1.5; background: #f9f9f9; padding: 15px; border-left: 4px solid #ccd5ae; border-radius: 4px; }
+        #vault-room { background: #4a4a4a; color: white; padding: 30px; border-radius: 15px; }
+        #vault-room h1 { color: #faedcd; }
+        #baby-face { font-size: 90px; margin: 15px 0; display: block; }
+        #baby-name { font-size: 3.5em; font-weight: bold; color: #faedcd; margin: 5px 0; letter-spacing: 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .date-final { margin-top: 15px; font-weight: bold; color: #ccd5ae; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+    <div id="game-box">
+        <div id="step1" class="step active">
+            <div class="progress">Énigme 1 / 7</div>
+            <h1>Le Ciel d'Été</h1>
+            <p>Le 4 août, le soleil sera au zénith. Quel est le signe de feu de ce bébé ?</p>
+            <input type="text" id="ans1" placeholder="Réponse..." onkeypress="handleEnter(event, 1)">
+            <button onclick="check(1, 'lion')">Suivant</button>
+        </div>
+
+        <div id="step2" class="step">
+            <div class="progress">Énigme 2 / 7</div>
+            <h1>Les Racines</h1>
+            <p>Quelle est la première ville où Henri et Mathilde ont habité ensemble ?</p>
+            <div class="quote">
+                "Là où les guitares hurlent chaque année en juin, sous le regard des vignes du Muscadet..."
+            </div>
+            <input type="text" id="ans2" placeholder="La ville..." onkeypress="handleEnter(event, 2)">
+            <button onclick="check(2, 'clisson')">Valider</button>
+        </div>
+
+        <div id="step3" class="step">
+            <div class="progress">Énigme 3 / 7</div>
+            <h1>L'Héritage</h1>
+            <p>Additionnez les années de naissance de Henri et Mathilde.</p>
+            <div class="quote">
+                "Pour ouvrir cette porte, tu devras fouiller dans leurs souvenirs... ou leur poser la question !"
+            </div>
+            <input type="number" id="ans3" placeholder="Somme des deux années..." onkeypress="handleEnter(event, 3)">
+            <button onclick="check(3, '3985')">Calculer</button>
+        </div>
+
+        <div id="step4" class="step">
+            <div class="progress">Énigme 4 / 7</div>
+            <h1>Biologie</h1>
+            <p>Quels chromosomes définissent la venue d'une petite fille ?</p>
+            <input type="text" id="ans4" placeholder="Ex: XY..." onkeypress="handleEnter(event, 4)">
+            <button onclick="check(4, 'xx')">Vérifier</button>
+        </div>
+
+        <div id="step5" class="step">
+            <div class="progress">Énigme 5 / 7</div>
+            <h1>Origines</h1>
+            <p>Dans quelle langue ancienne "Mathilde" signifie-t-il "Force et Combat" ?</p>
+            <input type="text" id="ans5" placeholder="Langue..." onkeypress="handleEnter(event, 5)">
+            <button onclick="check(5, 'germain', 'germanique')">Déchiffrer</button>
+        </div>
+
+        <div id="step6" class="step">
+            <div class="progress">Énigme 6 / 7</div>
+            <h1>Le Code</h1>
+            <p>Résous ce dernier calcul :<br><strong>(Jour terme × Mois terme × 5) - 4</strong></p>
+            <p style="font-size: 0.8em; color: #888;">Indice : Terme le 04/08</p>
+            <input type="number" id="ans6" placeholder="Code secret..." onkeypress="handleEnter(event, 6)">
+            <button onclick="check(6, '156')">Vérifier</button>
+        </div>
+
+        <div id="step7" class="step">
+            <div class="progress">Ultime Étape</div>
+            <h1>La Déesse</h1>
+            <p>Qui est la déesse de la chasse, de la Lune et du monde sauvage ?</p>
+            <input type="text" id="ans7" placeholder="Nom..." onkeypress="handleEnter(event, 7)">
+            <button onclick="check(7, 'diane')">OUVRIR LE COFFRE</button>
+        </div>
+
+        <div id="vault-room" class="step">
+            <h1>🔓 OUVERT</h1>
+            <p>Une petite merveille arrive...</p>
+            <div id="baby-face">👶</div>
+            <div id="baby-name">DIANE</div>
+            <p class="date-final">Le 4 août 2026</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function check(step, correct1, correct2 = null) {
+        let input = document.getElementById('ans' + step).value.toLowerCase().trim();
+        if(input === correct1 || (correct2 && input === correct2)) {
+            showStep(step + 1);
+        } else {
+            alert("Ce n'est pas la bonne réponse... Réfléchis encore !");
+        }
+    }
+
+    function handleEnter(event, step) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            // Simule le clic sur le bouton correspondant
+            if(step === 1) check(1, 'lion');
+            if(step === 2) check(2, 'clisson');
+            if(step === 3) check(3, '3985');
+            if(step === 4) check(4, 'xx');
+            if(step === 5) check(5, 'germain', 'germanique');
+            if(step === 6) check(6, '156');
+            if(step === 7) check(7, 'diane');
+        }
+    }
+
+    function showStep(n) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        if(n === 8) {
+            document.getElementById('vault-room').classList.add('active');
+            document.getElementById('main-container').style.background = "#4a4a4a";
+            document.getElementById('main-container').style.borderColor = "#4a4a4a";
+        } else {
+            document.getElementById('step' + n).classList.add('active');
+        }
+    }
+</script>
+
+</body>
+</html>
